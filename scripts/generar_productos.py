@@ -13,6 +13,7 @@ saca la pausa interactiva al final para que funcione en CI.
 """
 
 import pandas as pd
+import io
 import json
 import re
 import os
@@ -24,12 +25,51 @@ OUTPUT_PATH = os.path.join(REPO_ROOT, "src", "data", "productos.json")
 
 
 def leer_csv_robusto(ruta):
-    for encoding in ["utf-8-sig", "latin1", "cp1252"]:
+    """Lee el CSV empezando por la línea del encabezado (la que tiene CODIGO).
+
+    Al exportar desde Excel a veces quedan filas vacías (",,,,,") o
+    títulos arriba del encabezado real. Si se toma la primera línea como
+    encabezado no aparecen las columnas CODIGO/NOMBRE, no se lee ningún
+    producto y el deploy falla. Por eso se saltean las líneas de arriba y
+    el separador (; o ,) se detecta en la propia línea del encabezado.
+    """
+    with open(ruta, "rb") as f:
+        crudo = f.read()
+
+    texto = None
+    for encoding in ["utf-8-sig", "cp1252", "latin1"]:
         try:
-            return pd.read_csv(ruta, sep=None, engine="python", encoding=encoding)
-        except Exception:
+            texto = crudo.decode(encoding)
+            break
+        except UnicodeDecodeError:
             continue
-    return None
+    if texto is None:
+        return None
+
+    lineas = texto.split("\n")
+    fila_encabezado = None
+    for i, linea in enumerate(lineas):
+        if re.search(r"(^|[;,\t])\s*\"?CODIGO\"?\s*([;,\t]|$)", linea, re.IGNORECASE):
+            fila_encabezado = i
+            break
+    if fila_encabezado is None:
+        print(f"AVISO: {os.path.basename(ruta)} no tiene una columna CODIGO en el encabezado.")
+        return None
+
+    encabezado = lineas[fila_encabezado]
+    sep = max([";", ",", "\t"], key=encabezado.count)
+
+    try:
+        df = pd.read_csv(
+            io.StringIO("\n".join(lineas[fila_encabezado:])),
+            sep=sep, engine="python", dtype=str,
+        )
+    except Exception as e:
+        print(f"AVISO: error leyendo {os.path.basename(ruta)}: {e}")
+        return None
+
+    df.columns = [str(c).strip() for c in df.columns]
+    return df
 
 
 def formatear_oferta(texto):
