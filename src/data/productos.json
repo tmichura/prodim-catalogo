@@ -210,18 +210,18 @@
         "CODIGO": 11,
         "NOMBRE": "CLORO SOLIDO DILUCION LENTA",
         "CATEGORIA": "CLORO PARA PILETAS",
-        "PRECIO1": "KG x $7354 c/kg",
-        "PRECIO2": "5KG x $6986 c/kg",
-        "PRECIO3": "50KG x $6618 c/kg",
+        "PRECIO1": "KG x $7450 c/kg",
+        "PRECIO2": "5KG x $7077 c/kg",
+        "PRECIO3": "50KG x $6705 c/kg",
         "DILUCION": ""
     },
     {
         "CODIGO": 14,
         "NOMBRE": "CLORO SOLIDO DILUCION RAPIDA",
         "CATEGORIA": "CLORO PARA PILETAS",
-        "PRECIO1": "KG x $8281 c/kg",
-        "PRECIO2": "5KG x $7867 c/kg",
-        "PRECIO3": "50KG x $7453 c/kg",
+        "PRECIO1": "KG x $8736 c/kg",
+        "PRECIO2": "5KG x $8299 c/kg",
+        "PRECIO3": "50KG x $7862 c/kg",
         "DILUCION": ""
     },
     {
@@ -273,27 +273,27 @@
         "CODIGO": 100,
         "NOMBRE": "CLORO CONCENTRADO",
         "CATEGORIA": "CLORO Y LAVANDINAS SUELTOS",
-        "PRECIO1": "5LT x $540 c/lt",
-        "PRECIO2": "200LT x $462 c/lt",
-        "PRECIO3": "1000LT x $432 c/lt",
+        "PRECIO1": "5LT x $555 c/lt",
+        "PRECIO2": "200LT x $474 c/lt",
+        "PRECIO3": "1000LT x $444 c/lt",
         "DILUCION": "1 + 2 AGUA"
     },
     {
         "CODIGO": 10,
         "NOMBRE": "HIPOCLORITO SODIO 100GR/LT (VENTA X KG)",
         "CATEGORIA": "CLORO Y LAVANDINAS SUELTOS",
-        "PRECIO1": "5KG x $660 c/kg",
-        "PRECIO2": "200KG x $564 c/kg",
-        "PRECIO3": "1000KG x $528 c/kg",
+        "PRECIO1": "5KG x $690 c/kg",
+        "PRECIO2": "200KG x $590 c/kg",
+        "PRECIO3": "1000KG x $552 c/kg",
         "DILUCION": "1 + 2 AGUA"
     },
     {
         "CODIGO": 101,
         "NOMBRE": "LAVANDINA EN GEL",
         "CATEGORIA": "CLORO Y LAVANDINAS SUELTOS",
-        "PRECIO1": "5LT x $1050 c/lt",
-        "PRECIO2": "20LT x $945 c/lt",
-        "PRECIO3": "60LT x $788 c/lt",
+        "PRECIO1": "5LT x $1225 c/lt",
+        "PRECIO2": "20LT x $1103 c/lt",
+        "PRECIO3": "60LT x $919 c/lt",
         "DILUCION": ""
     },
     {
@@ -927,6 +927,15 @@
         "DILUCION": ""
     },
     {
+        "CODIGO": 480,
+        "NOMBRE": "FLIT INSECTICIDA LIQUIDO",
+        "CATEGORIA": "DESENGRASANTES SUELTOS",
+        "PRECIO1": "5LT x $8448 c/lt",
+        "PRECIO2": "10LT x $7941 c/lt",
+        "PRECIO3": "20LT x $7519 c/lt",
+        "DILUCION": ""
+    },
+    {
         "CODIGO": 48,
         "NOMBRE": "FLUIDO ACAROINA",
         "CATEGORIA": "DESENGRASANTES SUELTOS",
@@ -1353,9 +1362,9 @@
         "CODIGO": 5204,
         "NOMBRE": "LIMPIADOR LISO CLASICO BIDON X 5 LTS",
         "CATEGORIA": "DESODORANTES Y DESINFECTANTE",
-        "PRECIO1": "U x $5250 c/u",
-        "PRECIO2": "4U x $4725 c/u",
-        "PRECIO3": "12U x $4463 c/u",
+        "PRECIO1": "U x $6650 c/u",
+        "PRECIO2": "4U x $5985 c/u",
+        "PRECIO3": "12U x $5653 c/u",
         "DILUCION": ""
     },
     {
@@ -1494,15 +1503,6 @@
         "DILUCION": ""
     },
     {
-        "CODIGO": 5238,
-        "NOMBRE": "JABON LIQUI P/ MANOS X 1 LT DOVE",
-        "CATEGORIA": "JABONES DE MANO ENVASADOS",
-        "PRECIO1": "U x $2800 c/u",
-        "PRECIO2": "",
-        "PRECIO3": "",
-        "DILUCION": ""
-    },
-    {
         "CODIGO": 5216,
         "NOMBRE": "JABON LIQUI P/MANOS BIDON X 5 LTS DOVE",
         "CATEGORIA": "JABONES DE MANO ENVASADOS",
@@ -1513,7 +1513,7 @@
     },
     {
         "CODIGO": 5251,
-        "NOMBRE": "JABON LIQUI P/MANOS BIDON X 5LTS BRISA",
+        "NOMBRE": "JABON LIQUI P/MANOS BIDON X 5LTS BRISA M",
         "CATEGORIA": "JABONES DE MANO ENVASADOS",
         "PRECIO1": "U x $7875 c/u",
         "PRECIO2": "4U x $7088 c/u",
@@ -1549,7 +1549,7 @@
     },
     {
         "CODIGO": 5237,
-        "NOMBRE": "JABON LIQUI P/MANOS X 1 LT BRISA",
+        "NOMBRE": "JABON LIQUI P/MANOS X 1 LT BRISA MAR AZU",
         "CATEGORIA": "JABONES DE MANO ENVASADOS",
         "PRECIO1": "U x $1925 c/u",
         "PRECIO2": "",
@@ -1559,6 +1559,15 @@
     {
         "CODIGO": 5214,
         "NOMBRE": "JABON LIQUI P/MANOS X 1 LT COCO",
+        "CATEGORIA": "JABONES DE MANO ENVASADOS",
+        "PRECIO1": "U x $2800 c/u",
+        "PRECIO2": "",
+        "PRECIO3": "",
+        "DILUCION": ""
+    },
+    {
+        "CODIGO": 5238,
+        "NOMBRE": "JABON LIQUI P/MANOS X 1 LT DOVE",
         "CATEGORIA": "JABONES DE MANO ENVASADOS",
         "PRECIO1": "U x $2800 c/u",
         "PRECIO2": "",
@@ -1801,7 +1810,7 @@
     },
     {
         "CODIGO": 314,
-        "NOMBRE": "JABON LIQUIDO PARA MANOS BRISA",
+        "NOMBRE": "JABON LIQUIDO PARA MANOS BRISA MAR AZUL",
         "CATEGORIA": "JABONES PARA MANOS SUELTOS",
         "PRECIO1": "5LT x $803 c/lt",
         "PRECIO2": "10LT x $739 c/lt",
@@ -2604,8 +2613,8 @@
         "CODIGO": 1857,
         "NOMBRE": "MICROFIBRA LAFFITTE 35 X 35",
         "CATEGORIA": "CUIDADOS PARA EL AUTO",
-        "PRECIO1": "U x $1988 c/u",
-        "PRECIO2": "4U x $1705 c/u",
+        "PRECIO1": "U x $2177 c/u",
+        "PRECIO2": "4U x $1867 c/u",
         "PRECIO3": "",
         "DILUCION": ""
     },
@@ -2615,6 +2624,15 @@
         "CATEGORIA": "CUIDADOS PARA EL AUTO",
         "PRECIO1": "U x $4480 c/u",
         "PRECIO2": "",
+        "PRECIO3": "",
+        "DILUCION": ""
+    },
+    {
+        "CODIGO": 1860,
+        "NOMBRE": "MICROFIBRA LAFFITTE 40 X 80",
+        "CATEGORIA": "CUIDADOS PARA EL AUTO",
+        "PRECIO1": "U x $5061 c/u",
+        "PRECIO2": "4U x $4340 c/u",
         "PRECIO3": "",
         "DILUCION": ""
     },
@@ -2712,8 +2730,8 @@
         "CODIGO": 1015,
         "NOMBRE": "DIFUSOR AUTOMATICO",
         "CATEGORIA": "DIFUSORES Y AROMATIZANTES",
-        "PRECIO1": "U x $13910 c/u",
-        "PRECIO2": "2U x $12797 c/u",
+        "PRECIO1": "U x $14885 c/u",
+        "PRECIO2": "2U x $13694 c/u",
         "PRECIO3": "",
         "DILUCION": ""
     },
@@ -2955,8 +2973,8 @@
         "CODIGO": 249,
         "NOMBRE": "GATILLO REFORZADO",
         "CATEGORIA": "ENVASES",
-        "PRECIO1": "U x $880 c/u",
-        "PRECIO2": "6U x $660 c/u",
+        "PRECIO1": "U x $1106 c/u",
+        "PRECIO2": "6U x $829 c/u",
         "PRECIO3": "",
         "DILUCION": ""
     },
@@ -3414,8 +3432,8 @@
         "CODIGO": 161,
         "NOMBRE": "PALA PLAST C/CABO CAMPANELLA",
         "CATEGORIA": "PALAS",
-        "PRECIO1": "U x $2662 c/u",
-        "PRECIO2": "6U x $1997 c/u",
+        "PRECIO1": "U x $2784 c/u",
+        "PRECIO2": "6U x $2088 c/u",
         "PRECIO3": "",
         "DILUCION": ""
     },
@@ -3675,7 +3693,7 @@
         "CODIGO": 524,
         "NOMBRE": "PAC DECANTADOR/CLARIFICANTE X 1 LT",
         "CATEGORIA": "PILETAS",
-        "PRECIO1": "U x $7200 c/u",
+        "PRECIO1": "U x $7438 c/u",
         "PRECIO2": "",
         "PRECIO3": "",
         "DILUCION": "1L CADA 200,000"
@@ -3684,8 +3702,8 @@
         "CODIGO": 520,
         "NOMBRE": "PAC DECANTADOR/CLARIFICANTE X 5 LTS",
         "CATEGORIA": "PILETAS",
-        "PRECIO1": "LT x $32918 c/lt",
-        "PRECIO2": "4LT x $26334 c/lt",
+        "PRECIO1": "U x $34650 c/u",
+        "PRECIO2": "4U x $27720 c/u",
         "PRECIO3": "",
         "DILUCION": "1L CADA 200,000"
     },
@@ -3711,7 +3729,7 @@
         "CODIGO": 525,
         "NOMBRE": "PRECIPITANTE/DECANTADOR X 1 LT",
         "CATEGORIA": "PILETAS",
-        "PRECIO1": "U x $4900 c/u",
+        "PRECIO1": "U x $6300 c/u",
         "PRECIO2": "",
         "PRECIO3": "",
         "DILUCION": "1L CADA 20,000"
@@ -3801,7 +3819,7 @@
         "CODIGO": 228,
         "NOMBRE": "BALDE CENTRIFUGO MOPA",
         "CATEGORIA": "PLASTICOS",
-        "PRECIO1": "U x $15120 c/u",
+        "PRECIO1": "U x $17388 c/u",
         "PRECIO2": "",
         "PRECIO3": "",
         "DILUCION": ""
@@ -5088,8 +5106,8 @@
         "CODIGO": 2182,
         "NOMBRE": "JABON BLANCO SEISEME X 300 GRS",
         "CATEGORIA": "VARIOS",
-        "PRECIO1": "U x $2560 c/u",
-        "PRECIO2": "6U x $1920 c/u",
+        "PRECIO1": "U x $2720 c/u",
+        "PRECIO2": "6U x $2040 c/u",
         "PRECIO3": "",
         "DILUCION": ""
     },
@@ -5160,8 +5178,8 @@
         "CODIGO": 2145,
         "NOMBRE": "NAFTALINA ECO BLANCA X 200 GR,",
         "CATEGORIA": "VARIOS",
-        "PRECIO1": "U x $832 c/u",
-        "PRECIO2": "6U x $624 c/u",
+        "PRECIO1": "U x $980 c/u",
+        "PRECIO2": "6U x $735 c/u",
         "PRECIO3": "",
         "DILUCION": ""
     },
@@ -5313,7 +5331,7 @@
         "CODIGO": 1252,
         "NOMBRE": "ANTIPARASITARIO ECTHOL 70 CC",
         "CATEGORIA": "VENENOS",
-        "PRECIO1": "U x $3908 c/u",
+        "PRECIO1": "U x $4264 c/u",
         "PRECIO2": "",
         "PRECIO3": "",
         "DILUCION": ""
@@ -5349,7 +5367,7 @@
         "CODIGO": 456,
         "NOMBRE": "CUCARACHICIDA CHINO SOBRE",
         "CATEGORIA": "VENENOS",
-        "PRECIO1": "U x $350 c/u",
+        "PRECIO1": "U x $364 c/u",
         "PRECIO2": "",
         "PRECIO3": "",
         "DILUCION": ""
@@ -5457,7 +5475,7 @@
         "CODIGO": 1487,
         "NOMBRE": "HERBICYGON HERBICIDA TOTAL X 250 CC",
         "CATEGORIA": "VENENOS",
-        "PRECIO1": "U x $17465 c/u",
+        "PRECIO1": "U x $30741 c/u",
         "PRECIO2": "",
         "PRECIO3": "",
         "DILUCION": ""
@@ -5592,8 +5610,8 @@
         "CODIGO": 118,
         "NOMBRE": "PULVERIZADOR FUMIGADOR",
         "CATEGORIA": "VENENOS",
-        "PRECIO1": "U x $12270 c/u",
-        "PRECIO2": "6U x $9203 c/u",
+        "PRECIO1": "U x $12387 c/u",
+        "PRECIO2": "6U x $9290 c/u",
         "PRECIO3": "",
         "DILUCION": ""
     },
