@@ -14,6 +14,8 @@ interface ProductoPayload {
   nombre: string;
   categoria: string;
   escalas: EscalaPrecio[];
+  /** Mínimo que se puede pedir (0 o ausente = sin mínimo forzado) */
+  minimoCompra?: number;
 }
 
 interface CartItem {
@@ -29,6 +31,7 @@ interface CartItem {
   /** todas las escalas del producto, para recalcular la escala/precio
    *  vigente cada vez que cambia la cantidad (ver pickEscala) */
   escalas: EscalaPrecio[];
+  minimoCompra?: number;
 }
 
 type Cart = CartItem[];
@@ -58,10 +61,11 @@ function saveCart(cart: Cart): void {
 
 function addItem(cart: Cart, producto: ProductoPayload, escala: EscalaPrecio, cantidad: number): Cart {
   const key = String(producto.codigo);
+  const minimo = producto.minimoCompra || 0;
   const existente = cart.find((item) => item.key === key);
 
   if (existente) {
-    const nuevaCantidad = existente.cantidad + cantidad;
+    const nuevaCantidad = Math.max(minimo, existente.cantidad + cantidad);
     const nuevaEscala = pickEscala(existente.escalas, nuevaCantidad);
     return cart.map((item) =>
       item.key === key
@@ -76,6 +80,8 @@ function addItem(cart: Cart, producto: ProductoPayload, escala: EscalaPrecio, ca
     );
   }
 
+  // Si se pidió menos que el mínimo, se agrega el mínimo con su escala
+  const escalaFinal = cantidad >= minimo ? escala : pickEscala(producto.escalas, minimo);
   return [
     ...cart,
     {
@@ -83,11 +89,12 @@ function addItem(cart: Cart, producto: ProductoPayload, escala: EscalaPrecio, ca
       codigo: producto.codigo,
       nombre: producto.nombre,
       categoria: producto.categoria,
-      etiqueta: escala.etiqueta,
-      unidad: escala.unidad,
-      precioUnitario: escala.precioUnitario,
-      cantidad,
+      etiqueta: escalaFinal.etiqueta,
+      unidad: escalaFinal.unidad,
+      precioUnitario: escalaFinal.precioUnitario,
+      cantidad: Math.max(minimo, cantidad),
       escalas: producto.escalas,
+      minimoCompra: minimo || undefined,
     },
   ];
 }
@@ -98,7 +105,8 @@ function updateQty(cart: Cart, key: string, delta: number): Cart {
   return cart
     .map((item) => {
       if (item.key !== key) return item;
-      const cantidad = item.cantidad + delta;
+      const minimo = item.minimoCompra || 0;
+      const cantidad = minimo && delta < 0 ? Math.max(minimo, item.cantidad + delta) : item.cantidad + delta;
       const escala = pickEscala(item.escalas, cantidad);
       return { ...item, cantidad, etiqueta: escala.etiqueta, unidad: escala.unidad, precioUnitario: escala.precioUnitario };
     })

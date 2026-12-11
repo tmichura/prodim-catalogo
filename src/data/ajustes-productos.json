@@ -1,0 +1,4 @@
+{
+  "_comentario": "Ajustes que pisan lo que trae la lista de precios del sistema y se mantienen aunque se suba una lista nueva. minimoCompra: cantidad mínima que se puede pedir; si la primera escala de la lista es menor, pasa a arrancar en este número con el mismo precio.",
+  "100": { "minimoCompra": 20 }
+}

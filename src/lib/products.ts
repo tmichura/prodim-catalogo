@@ -1,5 +1,6 @@
 import productosRaw from "../data/productos.json";
 import superCategoriasRaw from "../data/super-categorias.json";
+import ajustesRaw from "../data/ajustes-productos.json";
 import { parseEscala, type EscalaPrecio } from "./pricing";
 
 export interface ProductoRaw {
@@ -41,6 +42,34 @@ export interface Producto {
   escalas: EscalaPrecio[];
   /** Dilución sugerida (ej. "1:10"), vacío si el producto no se diluye */
   dilucion: string;
+  /** Cantidad mínima que se puede pedir (ver ajustes-productos.json). 0 = sin mínimo forzado */
+  minimoCompra: number;
+}
+
+interface Ajuste {
+  minimoCompra?: number;
+}
+
+const AJUSTES = ajustesRaw as unknown as Record<string, Ajuste>;
+
+/**
+ * Si el producto tiene un mínimo de compra mayor que la primera escala de la
+ * lista, esa escala pasa a arrancar en el mínimo (mismo precio). Las escalas
+ * que quedan por debajo del mínimo se descartan.
+ */
+function aplicarMinimo(escalas: EscalaPrecio[], minimo: number): EscalaPrecio[] {
+  if (!minimo || !escalas.length || escalas[0].cantidadMinima >= minimo) return escalas;
+  const vigentes = escalas.filter((e) => e.cantidadMinima > minimo);
+  // De las escalas que quedan por debajo del mínimo, la última es la que rige al llegar a él
+  const base = escalas.filter((e) => e.cantidadMinima <= minimo).at(-1)!;
+  const unidadEtiqueta = base.etiqueta.replace(/^\d+/, "");
+  const ajustada: EscalaPrecio = {
+    ...base,
+    cantidadMinima: minimo,
+    etiqueta: `${minimo}${unidadEtiqueta}`,
+    raw: base.raw.replace(/^\d*\s*/, `${minimo}`),
+  };
+  return [ajustada, ...vigentes];
 }
 
 export function slugify(text: string): string {
@@ -54,9 +83,11 @@ export function slugify(text: string): string {
 
 function buildProducto(rawInput: Record<string, unknown>): Producto {
   const raw = normalizarRaw(rawInput);
-  const escalas = [raw.precio1, raw.precio2, raw.precio3]
-    .map(parseEscala)
-    .filter((e): e is EscalaPrecio => e !== null);
+  const minimoCompra = AJUSTES[String(raw.codigo)]?.minimoCompra ?? 0;
+  const escalas = aplicarMinimo(
+    [raw.precio1, raw.precio2, raw.precio3].map(parseEscala).filter((e): e is EscalaPrecio => e !== null),
+    minimoCompra
+  );
 
   return {
     codigo: raw.codigo,
@@ -65,6 +96,7 @@ function buildProducto(rawInput: Record<string, unknown>): Producto {
     categoriaSlug: slugify(raw.categoria),
     escalas,
     dilucion: raw.dilucion,
+    minimoCompra,
   };
 }
 

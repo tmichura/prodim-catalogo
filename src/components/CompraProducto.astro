@@ -55,7 +55,7 @@ const escalas = producto.escalas.map((escala, i) => {
     id={`qty-${producto.codigo}${grande ? "-detalle" : ""}`}
     type="number"
     inputmode="numeric"
-    min="1"
+    min={producto.minimoCompra || 1}
     step="1"
     placeholder={String(cantidadMinima)}
     class:list={[
